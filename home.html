@@ -1,0 +1,58 @@
+<html> 
+<head>
+	<title>Motivation Msg App by Om Patil</title>
+	<style>
+		* { font-size:40px; text-align:center; }
+		body { background: linear-gradient(to right, #a1c4fd, #c2e9fb); }
+		h1 { color: darkblue; }
+		h2 { 
+			border: solid 2px navy; 
+			color: darkgreen; 
+			background-color: #f0fff0; 
+			border-radius: 10px; 
+			padding: 10px;
+		}
+		#aut {
+			color: brown;
+		}
+		input[type="submit"] {
+			background-color: darkblue;
+			color: white;
+			border: none;
+			padding: 10px 20px;
+			border-radius: 10px;
+			cursor: pointer;
+		}
+		input[type="submit"]:hover {
+			background-color: green;
+		}
+	</style>
+</head>
+<body>
+	<h1>Motivation Msg App</h1>
+	<form onsubmit="gm(event)">
+		<input type="submit" value="Get Msg"/>
+	</form>
+	<h2 id="msg"></h2>
+	<h2 id="aut"></h2>
+
+	<script>
+		function gm(event) {
+			event.preventDefault();
+			let msg = document.getElementById("msg");			
+			let aut = document.getElementById("aut");
+
+			let url = "https://quotes-api-self.vercel.app/quote";
+			fetch(url)
+				.then(res => res.json())
+				.then(data => {
+					msg.innerHTML = data.quote;
+					aut.innerHTML = "- " + data.author;
+				})
+				.catch(err => {
+					console.log("issue " + err);
+				});
+		}
+	</script>
+</body>
+</html>
